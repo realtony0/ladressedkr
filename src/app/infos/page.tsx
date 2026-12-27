@@ -79,3 +79,6 @@ export default function InfosRoute() {
     </PageShell>
   );
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

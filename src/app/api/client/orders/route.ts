@@ -120,3 +120,6 @@ export async function GET(request: Request) {
     },
   );
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

@@ -83,3 +83,6 @@ export default function StaffLoginPage() {
     </PageShell>
   );
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

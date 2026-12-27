@@ -30,3 +30,6 @@ export default async function SetupAdminRoutePage() {
 
   return <SetupAdminPage />;
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

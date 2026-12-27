@@ -227,3 +227,6 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

@@ -9,3 +9,6 @@ export default async function TableCallPage({
 
   return <ServerCallPage tableId={table_id} />;
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

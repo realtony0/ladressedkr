@@ -9,3 +9,6 @@ export default async function TableCartPage({
 
   return <CartPage tableId={table_id} />;
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";
