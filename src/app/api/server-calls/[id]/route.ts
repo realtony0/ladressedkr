@@ -45,3 +45,6 @@ export async function PATCH(
 
   return NextResponse.json({ ok: true });
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

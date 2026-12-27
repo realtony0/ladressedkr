@@ -8,3 +8,6 @@ export default async function AdminLayout({
   await requireRouteRoles(["admin", "proprio"]);
   return children;
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

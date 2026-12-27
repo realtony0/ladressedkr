@@ -212,3 +212,6 @@ export async function POST(request: Request) {
     restaurantId: DEFAULT_RESTAURANT_ID,
   });
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

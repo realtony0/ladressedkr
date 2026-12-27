@@ -279,3 +279,6 @@ async function _disabledPlaceOrder(request: Request) {
 
   return NextResponse.json({ orderId: insertedOrder.id, total, etaMinutes: estimatedEtaMinutes });
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

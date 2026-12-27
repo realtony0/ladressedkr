@@ -1,4 +1,18 @@
-import { randomInt } from "node:crypto";
+// Web Crypto plutot que node:crypto : le runtime edge de Cloudflare ne
+// fournit pas les modules Node. Meme qualite d'aleatoire, sans biais de
+// modulo grace au rejet des valeurs qui depassent le dernier multiple.
+function randomInt(min: number, max: number) {
+  const range = max - min;
+  if (range <= 0) return min;
+  const limit = Math.floor(0xffffffff / range) * range;
+  const buf = new Uint32Array(1);
+  let value = 0;
+  do {
+    globalThis.crypto.getRandomValues(buf);
+    value = buf[0];
+  } while (value >= limit);
+  return min + (value % range);
+}
 
 import { NextResponse } from "next/server";
 
@@ -290,3 +304,6 @@ export async function PATCH(request: Request) {
     temporaryPassword: password,
   });
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";

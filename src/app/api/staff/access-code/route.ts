@@ -91,3 +91,6 @@ export async function POST(request: Request) {
 
   return response;
 }
+
+// Cloudflare Pages execute le code sur le runtime edge.
+export const runtime = "edge";
